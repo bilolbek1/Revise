@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+    <h1>Hi bro i am back !!!</h1>
+    
+    {% if request.user.is_authenticated %}
+
+        <a href="{% url 'logout' %}">Logout</a><br>
+        <a href="{% url 'password_change' %}">Go to change password</a><br>
+        <a href="{% url 'courses'  %}">Courses</a><br>
+        <a class="count_notes" href="{% url 'notes' %}">{{ count_notes }}</a><br>
+
+
+    {% else %}
+
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'login' %}">Log in</a>
+    
+    {% endif %}
+
+        
+    <a href="{% url 'create' %}">Add product</a>
+
+
+    {% for i in products %}
+
+        <h1>{{ i.name }}</h1>
+
+        <a href="{% url 'read' i.id %}">Go for detail</a>
+
+    {% endfor %}
+    
+
+{% endblock content %}

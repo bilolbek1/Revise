@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+    <h1>Courses</h1>
+
+    {% for i in courses %}
+    
+        <h2>{{ i.name }}</h2>
+        <h3>{{ i.description }}</h3>    
+        <h4>{{ i.price }}</h4>
+
+
+    {% endfor %}
+
+{% endblock content %}

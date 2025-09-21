@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+
+
+
+{% block content %}
+
+
+    <h1>Create Note To Achieve Your Goals</h1>
+
+    <form action="{% url 'create_note' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Add Note</button>
+    </form>
+    
+{% endblock content %}
+    

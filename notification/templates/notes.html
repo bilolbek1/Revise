@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+
+    <h1>Your Notes</h1>
+
+    <h3><a href="{% url 'create_note' %}">Add Note</a></h3>
+
+        {% for i in notes  %}
+        <div>
+
+            <h1>{{i.title}}</h1>
+            <h1>{{i.message}}</h1>
+            <h1>{{i.start_time}}</h1>
+            <h1>{{i.status}}</h1>
+
+        </div>
+
+        {% endfor %}
+
+
+        
+        {% if count_notes == 0 %}
+
+        {% else  %}
+
+         <form action="{% url 'change_status' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Accept them as seen</button>
+        </form>
+            
+        {% endif %}
+            
+       
+        
+
+
+{% endblock content %}
+
